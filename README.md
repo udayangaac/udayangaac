@@ -2,5 +2,5 @@ A Senior Software Engineer with <!-- experience:start -->8<!-- experience:end --
 
 Exploring computer science, artificial intelligence, and the intersection of AI and software engineering.
 
-[LinkedIn](https://www.linkedin.com/in/udayangaac)
+[LinkedIn](https://www.linkedin.com/in/udayangaac) [Website](https://www.chamith.me)
 
