@@ -1,0 +1,53 @@
+name: Update Experience
+
+on:
+  schedule:
+    - cron: '0 6 22 10 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Calculate experience
+        run: |
+          python3 <<'PY'
+          from datetime import date
+          from pathlib import Path
+          import re
+
+          start = date(2018, 10, 22)
+          today = date.today()
+
+          years = today.year - start.year - (
+              (today.month, today.day) < (start.month, start.day)
+          )
+
+          path = Path("README.md")
+          content = path.read_text()
+
+          content = re.sub(
+              r'<!-- experience:start -->.*?<!-- experience:end -->',
+              f'<!-- experience:start -->{years}<!-- experience:end -->',
+              content
+          )
+
+          path.write_text(content)
+          PY
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add README.md
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update years of experience"
+            git push
+          fi
